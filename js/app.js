@@ -1,10 +1,21 @@
 import { modules } from "./data/modules.js";
-import { adjacentQuestion, getQuestionsForModule } from "./practice.js";
+import {
+  adjacentQuestion,
+  calculateProgress,
+  getQuestionsForModule,
+  loadRatings,
+  saveRatings,
+} from "./practice.js";
 
+const allQuestions = modules.flatMap((module) => module.questions);
+const STORAGE_KEY = "fincea-interview-practice-v1";
 const elements = {
   moduleGrid: document.querySelector("#module-grid"),
   moduleSelect: document.querySelector("#module-select"),
   shuffleToggle: document.querySelector("#shuffle-toggle"),
+  globalProgress: document.querySelector("#global-progress"),
+  moduleProgress: document.querySelector("#module-progress"),
+  saveStatus: document.querySelector("#save-status"),
   card: document.querySelector("#flashcard"),
   moduleName: document.querySelector("#question-module"),
   questionNumber: document.querySelector("#question-number"),
@@ -19,6 +30,28 @@ const elements = {
 let selectedModule = "all";
 let currentId = 1;
 let answerVisible = false;
+let ratings = {};
+
+try {
+  ratings = loadRatings(
+    window.localStorage,
+    allQuestions.map(({ id }) => id),
+    STORAGE_KEY,
+  );
+} catch {
+  ratings = {};
+}
+
+function persistRatings() {
+  try {
+    const saved = saveRatings(window.localStorage, ratings, STORAGE_KEY);
+    elements.saveStatus.textContent = saved
+      ? "Progreso guardado en este dispositivo"
+      : "No se pudo guardar el progreso localmente";
+  } catch {
+    elements.saveStatus.textContent = "No se pudo guardar el progreso localmente";
+  }
+}
 
 function renderModulePicker() {
   elements.moduleGrid.replaceChildren();
@@ -30,6 +63,7 @@ function renderModulePicker() {
   elements.moduleSelect.append(allOption);
 
   for (const module of modules) {
+    const progress = calculateProgress(module.questions, ratings);
     const option = document.createElement("option");
     option.value = String(module.id);
     option.textContent = `M${module.id} · ${module.title}`;
@@ -43,12 +77,59 @@ function renderModulePicker() {
       <span class="module-card__index">M${module.id}</span>
       <span class="module-card__title"></span>
       <span class="module-card__range">P${module.firstQuestion}–P${module.lastQuestion}</span>
+      <span class="module-card__progress">${progress.rated}/25 · ${progress.completion}%</span>
     `;
     button.querySelector(".module-card__title").textContent = module.title;
     button.addEventListener("click", () => selectModule(module.id));
     elements.moduleGrid.append(button);
   }
   elements.moduleSelect.value = selectedModule;
+}
+
+function progressMarkup(progress, label) {
+  return `
+    <div class="progress-heading">
+      <strong>${label}</strong>
+      <span>${progress.rated}/${progress.total} · ${progress.completion}%</span>
+    </div>
+    <div class="progress-track" role="progressbar" aria-valuenow="${progress.completion}" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso ${label}">
+      <span style="width: ${progress.completion}%"></span>
+    </div>
+    <div class="score-row">
+      <span class="score score--know">Sí sé <b>${progress.know}</b></span>
+      <span class="score score--unclear">No tengo muy claro <b>${progress.unclear}</b></span>
+      <span class="score score--unknown">No sé <b>${progress.unknown}</b></span>
+    </div>
+  `;
+}
+
+function renderProgress() {
+  const overall = calculateProgress(allQuestions, ratings);
+  elements.globalProgress.innerHTML = progressMarkup(overall, "Global");
+
+  if (selectedModule !== "all") {
+    const module = modules.find(({ id }) => String(id) === selectedModule);
+    elements.moduleProgress.innerHTML = progressMarkup(
+      calculateProgress(module.questions, ratings),
+      `M${module.id}`,
+    );
+    return;
+  }
+
+  elements.moduleProgress.innerHTML = `
+    <div class="progress-heading">
+      <strong>Avance por módulo</strong>
+      <span>Preguntas calificadas</span>
+    </div>
+    <div class="module-breakdown">
+      ${modules
+        .map((module) => {
+          const progress = calculateProgress(module.questions, ratings);
+          return `<span><b>M${module.id}</b> ${progress.rated}/25</span>`;
+        })
+        .join("")}
+    </div>
+  `;
 }
 
 function appendAnswerBlock(title, text) {
@@ -95,12 +176,13 @@ function renderQuestion() {
   elements.questionNumber.textContent = `P${question.id}`;
   elements.questionText.textContent = question.prompt;
   elements.position.textContent = `${index + 1} de ${questions.length}`;
+  elements.card.dataset.rating = ratings[currentId] || "unrated";
   elements.previousButton.disabled = !adjacentQuestion(questions, currentId, -1);
   elements.nextButton.disabled = !adjacentQuestion(questions, currentId, 1);
   elements.shuffleToggle.disabled = true;
 
   for (const button of elements.card.querySelectorAll("[data-rating]")) {
-    button.disabled = true;
+    button.setAttribute("aria-pressed", String(ratings[currentId] === button.dataset.rating));
   }
   renderAnswer(question);
 }
@@ -114,6 +196,7 @@ function selectModule(moduleId) {
 
 function render() {
   renderModulePicker();
+  renderProgress();
   renderQuestion();
 }
 
@@ -133,5 +216,19 @@ elements.revealButton.addEventListener("click", () => {
 });
 elements.previousButton.addEventListener("click", () => moveQuestion(-1));
 elements.nextButton.addEventListener("click", () => moveQuestion(1));
+
+for (const button of elements.card.querySelectorAll("[data-rating]")) {
+  button.addEventListener("click", () => {
+    const rating = button.dataset.rating;
+    if (ratings[currentId] === rating) {
+      delete ratings[currentId];
+    } else {
+      ratings[currentId] = rating;
+    }
+    persistRatings();
+    render();
+    elements.card.querySelector(`[data-rating="${rating}"]`)?.focus({ preventScroll: true });
+  });
+}
 
 render();
