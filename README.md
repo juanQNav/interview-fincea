@@ -17,7 +17,7 @@ calificaciones se guardan en el `localStorage` del navegador actual.
 ## Pruebas
 
 ```bash
-npm test
+pnpm test
 ```
 
 La suite verifica la estructura del banco, diagramas, navegación,
