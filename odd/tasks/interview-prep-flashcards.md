@@ -38,6 +38,6 @@ No hace falta dejar registro en la plataforma sobre quien soy yo o del entrevist
 - L3 — User authorized implementation: “okey arranca”.
 - L4 — Upstream `main` and the initial local `main` were unrelated roots; the delivery chain was rebuilt from fetched `origin/main` (`0926400`) so PRs share the actual destination history.
 - L5 — User authorized push/PR work and the configured SSH session, and selected stacked PRs to `main`. No merge was requested or performed.
-- L6 — PR slices: #1 `f8c905f` (211 lines); #2 `7ee0a27` (89); #3 `44f7080` (124); #4 `e8ae8a5` (99); #5 `9e5ea76` (346); #6 `af3966b` (379); #7 `799936d` (299); #8 `d656028` (251). PRs #5–#8 are drafts pending final browser review.
+- L6 — PR slices, additions + deletions: #1 `f8c905f` (211); #2 `7ee0a27` (95); #3 `44f7080` (130); #4 `e8ae8a5` (105); #5 `9e5ea76` (346); #6 `af3966b` (379); #7 `799936d` (302); #8 `d656028` (259). PRs #5–#8 are drafts pending final browser review.
 - L7 — `npm test`: 9 pass; all JS syntax checks, `git diff --check`, local HTTP asset checks and XML parsing of seven SVGs pass. No browser executable is available, so visual and DOM interaction verification remains pending. GitHub reports no workflows; branch-protection/ruleset API requests returned HTTP 403, so required checks are unknown. Engram still cannot resolve an authoritative session; no identity/interviewer details were saved there.
 - L8 — Native assessment for the completed code slice: medium, `under_budget`, `review_due: false`; no review lifecycle was started.
