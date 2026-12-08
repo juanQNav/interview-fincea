@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" role="img" aria-labelledby="title desc">
+  <title id="title">Transacción de base de datos</title>
+  <desc id="desc">Una transacción valida, escribe y confirma todos los cambios o los revierte juntos.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#89b4fa"/>
+    </marker>
+  </defs>
+  <rect width="800" height="220" rx="18" fill="#181825"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <rect x="35" y="78" width="160" height="62" rx="12" fill="#313244" stroke="#89b4fa"/>
+    <rect x="260" y="78" width="185" height="62" rx="12" fill="#313244" stroke="#f9e2af"/>
+    <rect x="510" y="45" width="130" height="54" rx="12" fill="#313244" stroke="#a6e3a1"/>
+    <rect x="510" y="128" width="130" height="54" rx="12" fill="#313244" stroke="#f38ba8"/>
+    <g fill="#cdd6f4" font-size="15">
+      <text x="115" y="105">BEGIN</text><text x="115" y="125">operación</text>
+      <text x="352" y="105">Validar + escribir</text><text x="352" y="125">invariante protegida</text>
+      <text x="575" y="78">COMMIT</text><text x="575" y="161">ROLLBACK</text>
+    </g>
+    <g stroke="#89b4fa" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <path d="M195 109h58"/><path d="M445 95 501 73"/><path d="M445 124 501 154"/>
+      <path d="M640 72h95v45h-90" stroke="#a6e3a1"/>
+    </g>
+    <text x="735" y="103" fill="#a6e3a1" font-size="13">todo o nada</text>
+  </g>
+</svg>

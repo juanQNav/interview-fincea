@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 240" role="img" aria-labelledby="title desc">
+  <title id="title">Event loop de Node.js</title>
+  <desc id="desc">El código inicia I/O, el event loop procesa callbacks y microtareas mientras el trabajo externo avanza.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#89b4fa"/>
+    </marker>
+  </defs>
+  <rect width="840" height="240" rx="18" fill="#181825"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <rect x="40" y="80" width="150" height="62" rx="12" fill="#313244" stroke="#89b4fa"/>
+    <rect x="280" y="80" width="165" height="62" rx="12" fill="#313244" stroke="#b4befe"/>
+    <rect x="535" y="40" width="160" height="56" rx="12" fill="#313244" stroke="#94e2d5"/>
+    <rect x="535" y="145" width="160" height="56" rx="12" fill="#313244" stroke="#f9e2af"/>
+    <g fill="#cdd6f4" font-size="15">
+      <text x="115" y="106">JavaScript</text><text x="115" y="126">inicia I/O</text>
+      <text x="362" y="106">Event loop</text><text x="362" y="126">callbacks</text>
+      <text x="615" y="73">Sistema / pool</text>
+      <text x="615" y="178">Microtareas</text>
+    </g>
+    <g stroke="#89b4fa" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <path d="M190 111h82"/><path d="M445 95 527 69"/><path d="M615 96v41"/>
+      <path d="M535 174 455 138" stroke="#f9e2af"/><path d="M280 135 205 170" stroke="#94e2d5"/>
+    </g>
+    <text x="115" y="193" fill="#94e2d5" font-size="13">No bloquear con CPU síncrona</text>
+    <text x="365" y="218" fill="#a6adc8" font-size="13">I/O espera fuera del hilo; el callback vuelve cuando hay resultado</text>
+  </g>
+</svg>
