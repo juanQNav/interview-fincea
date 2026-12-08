@@ -1,0 +1,123 @@
+.module-card {
+  transition: border-color 150ms ease, transform 150ms ease, background 150ms ease;
+}
+
+.module-card:hover {
+  transform: translateY(-2px);
+  border-color: rgb(180 190 254 / 45%);
+  background: var(--surface);
+}
+
+@media (max-width: 800px) {
+  .module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .site-header {
+    min-height: 60px;
+    padding-inline: 1rem;
+  }
+
+  .header-note {
+    max-width: 8rem;
+    font-size: 0.72rem;
+    text-align: right;
+  }
+
+  .page-shell {
+    width: min(100% - 1.25rem, 1120px);
+    padding-top: 2.2rem;
+  }
+
+  .intro {
+    margin-bottom: 1.7rem;
+  }
+
+  .intro__copy {
+    font-size: 0.98rem;
+  }
+
+  .progress-overview {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .progress-panel {
+    min-height: 108px;
+    padding: 1rem;
+  }
+
+  .module-grid {
+    gap: 0.55rem;
+  }
+
+  .module-card {
+    min-height: 138px;
+    padding: 0.75rem;
+  }
+
+  .module-card__title {
+    font-size: 0.83rem;
+  }
+
+  .module-card__range,
+  .module-card__progress {
+    font-size: 0.69rem;
+  }
+
+  .practice-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .module-select,
+  .module-select select {
+    width: 100%;
+  }
+
+  .flashcard {
+    padding: 1rem;
+  }
+
+  .flashcard__prompt {
+    min-height: 0;
+    font-size: 1.3rem;
+  }
+
+  .answer {
+    padding: 0.9rem;
+  }
+
+  .rating-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .rating-button {
+    width: 100%;
+    text-align: left;
+  }
+
+  .question-navigation {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0.65rem;
+  }
+
+  .module-breakdown {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

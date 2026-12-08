@@ -5,6 +5,7 @@ import {
   getQuestionsForModule,
   loadRatings,
   saveRatings,
+  shuffleQuestions,
 } from "./practice.js";
 
 const allQuestions = modules.flatMap((module) => module.questions);
@@ -30,6 +31,8 @@ const elements = {
 let selectedModule = "all";
 let currentId = 1;
 let answerVisible = false;
+let shuffleEnabled = false;
+let questionOrder = [];
 let ratings = {};
 
 try {
@@ -84,6 +87,15 @@ function renderModulePicker() {
     elements.moduleGrid.append(button);
   }
   elements.moduleSelect.value = selectedModule;
+  elements.shuffleToggle.checked = shuffleEnabled;
+}
+
+function selectedQuestions() {
+  const questions = getQuestionsForModule(modules, selectedModule);
+  if (!shuffleEnabled || questionOrder.length !== questions.length) return questions;
+  const byId = new Map(questions.map((question) => [question.id, question]));
+  const ordered = questionOrder.map((id) => byId.get(id)).filter(Boolean);
+  return ordered.length === questions.length ? ordered : questions;
 }
 
 function progressMarkup(progress, label) {
@@ -166,7 +178,7 @@ function renderAnswer(question) {
 }
 
 function renderQuestion() {
-  const questions = getQuestionsForModule(modules, selectedModule);
+  const questions = selectedQuestions();
   const question = questions.find((item) => item.id === currentId) || questions[0];
   if (!question) return;
   currentId = question.id;
@@ -179,7 +191,7 @@ function renderQuestion() {
   elements.card.dataset.rating = ratings[currentId] || "unrated";
   elements.previousButton.disabled = !adjacentQuestion(questions, currentId, -1);
   elements.nextButton.disabled = !adjacentQuestion(questions, currentId, 1);
-  elements.shuffleToggle.disabled = true;
+  elements.shuffleToggle.disabled = false;
 
   for (const button of elements.card.querySelectorAll("[data-rating]")) {
     button.setAttribute("aria-pressed", String(ratings[currentId] === button.dataset.rating));
@@ -189,7 +201,11 @@ function renderQuestion() {
 
 function selectModule(moduleId) {
   selectedModule = String(moduleId);
-  currentId = getQuestionsForModule(modules, selectedModule)[0]?.id || 1;
+  const questions = getQuestionsForModule(modules, selectedModule);
+  questionOrder = shuffleEnabled
+    ? shuffleQuestions(questions).map(({ id }) => id)
+    : [];
+  currentId = selectedQuestions()[0]?.id || 1;
   answerVisible = false;
   render();
 }
@@ -201,7 +217,7 @@ function render() {
 }
 
 function moveQuestion(direction) {
-  const questions = getQuestionsForModule(modules, selectedModule);
+  const questions = selectedQuestions();
   const next = adjacentQuestion(questions, currentId, direction);
   if (!next) return;
   currentId = next.id;
@@ -216,6 +232,16 @@ elements.revealButton.addEventListener("click", () => {
 });
 elements.previousButton.addEventListener("click", () => moveQuestion(-1));
 elements.nextButton.addEventListener("click", () => moveQuestion(1));
+elements.shuffleToggle.addEventListener("change", (event) => {
+  shuffleEnabled = event.target.checked;
+  const questions = getQuestionsForModule(modules, selectedModule);
+  questionOrder = shuffleEnabled
+    ? shuffleQuestions(questions).map(({ id }) => id)
+    : [];
+  currentId = selectedQuestions()[0]?.id || 1;
+  answerVisible = false;
+  render();
+});
 
 for (const button of elements.card.querySelectorAll("[data-rating]")) {
   button.addEventListener("click", () => {
