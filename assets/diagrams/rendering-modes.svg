@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 245" role="img" aria-labelledby="title desc">
+  <title id="title">Modos de renderizado web</title>
+  <desc id="desc">CSR construye principalmente en cliente, SSR genera HTML por petición y SSG genera HTML durante el build.</desc>
+  <rect width="900" height="245" rx="18" fill="#181825"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <g fill="#313244">
+      <rect x="28" y="36" width="260" height="176" rx="14" stroke="#89b4fa"/>
+      <rect x="320" y="36" width="260" height="176" rx="14" stroke="#94e2d5"/>
+      <rect x="612" y="36" width="260" height="176" rx="14" stroke="#f9e2af"/>
+    </g>
+    <g fill="#cdd6f4">
+      <text x="158" y="69" font-size="18" font-weight="700">CSR</text>
+      <text x="450" y="69" font-size="18" font-weight="700">SSR</text>
+      <text x="742" y="69" font-size="18" font-weight="700">SSG</text>
+      <text x="158" y="111" font-size="14">HTML base → JS cliente</text>
+      <text x="158" y="136" font-size="14">→ interfaz interactiva</text>
+      <text x="450" y="111" font-size="14">Petición → servidor</text>
+      <text x="450" y="136" font-size="14">→ HTML por solicitud</text>
+      <text x="742" y="111" font-size="14">Build → HTML estático</text>
+      <text x="742" y="136" font-size="14">→ CDN → visitante</text>
+    </g>
+    <g fill="#a6adc8" font-size="12">
+      <text x="158" y="181">Más trabajo inicial en navegador</text>
+      <text x="450" y="181">Fresco, con costo de servidor</text>
+      <text x="742" y="181">Rápido, para contenido regenerable</text>
+    </g>
+  </g>
+</svg>
