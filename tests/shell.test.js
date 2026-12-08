@@ -7,6 +7,7 @@ test("the Spanish static shell exposes the practice regions and stylesheet", asy
 
   assert.match(html, /<html lang="es">/);
   assert.match(html, /href="css\/styles\.css"/);
+  assert.match(html, /href="css\/responsive\.css"/);
   assert.match(html, /id="module-grid"/);
   assert.match(html, /id="flashcard"/);
   assert.match(html, /id="module-select"/);

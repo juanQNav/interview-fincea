@@ -10,6 +10,21 @@ export function adjacentQuestion(questions, currentId, direction) {
   return questions[index + direction] || null;
 }
 
+export function shuffleQuestions(questions, random = Math.random) {
+  const shuffled = [...questions];
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const target = Math.floor(random() * (index + 1));
+    [shuffled[index], shuffled[target]] = [shuffled[target], shuffled[index]];
+  }
+  if (
+    shuffled.length > 1 &&
+    shuffled.every((question, index) => question === questions[index])
+  ) {
+    shuffled.push(shuffled.shift());
+  }
+  return shuffled;
+}
+
 const validRatings = new Set(["know", "unclear", "unknown"]);
 
 export function calculateProgress(questions, ratings) {

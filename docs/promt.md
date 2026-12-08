@@ -151,7 +151,7 @@ preguntas por módulo)**:
   desplegarlo en github pages.
 - Puedes utilizar `gh` utilizando a donde apunta el upstream del workspace de
   github actual, el cual es el repo donde se harán los push.
-- Los estilos los trabajaras en `css/styles.csss` y la lógica de programación
+- Los estilos los trabajaras en `css/styles.css` y la lógica de programación
   para el dinamismo de la pagina lo harás en `js/*.js` ahí podrás crear los
   códigos de JavaScript.
 - Debe ser responsivo para laptops y celulares.
