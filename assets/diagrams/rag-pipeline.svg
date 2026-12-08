@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 250" role="img" aria-labelledby="title desc">
+  <title id="title">Pipeline RAG de ingesta e inferencia</title>
+  <desc id="desc">Documentos se procesan y embeben; la consulta recupera fragmentos que fundamentan la respuesta del modelo.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#89b4fa"/>
+    </marker>
+  </defs>
+  <rect width="920" height="250" rx="18" fill="#181825"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <g fill="#313244">
+      <rect x="25" y="45" width="135" height="58" rx="11" stroke="#89b4fa"/>
+      <rect x="205" y="45" width="150" height="58" rx="11" stroke="#89b4fa"/>
+      <rect x="400" y="45" width="155" height="58" rx="11" stroke="#b4befe"/>
+      <rect x="600" y="45" width="125" height="58" rx="11" stroke="#94e2d5"/>
+      <rect x="770" y="45" width="125" height="58" rx="11" stroke="#a6e3a1"/>
+      <rect x="25" y="151" width="135" height="58" rx="11" stroke="#f9e2af"/>
+      <rect x="205" y="151" width="150" height="58" rx="11" stroke="#f9e2af"/>
+      <rect x="400" y="151" width="155" height="58" rx="11" stroke="#b4befe"/>
+      <rect x="600" y="151" width="125" height="58" rx="11" stroke="#94e2d5"/>
+      <rect x="770" y="151" width="125" height="58" rx="11" stroke="#a6e3a1"/>
+    </g>
+    <g fill="#cdd6f4" font-size="13">
+      <text x="92" y="79">Documentos</text><text x="280" y="79">Parsear + chunk</text>
+      <text x="477" y="79">Embedding</text><text x="662" y="79">Índice</text><text x="832" y="79">Almacén</text>
+      <text x="92" y="185">Pregunta</text><text x="280" y="185">Embedding</text>
+      <text x="477" y="185">Búsqueda top-k</text><text x="662" y="185">Contexto</text><text x="832" y="185">LLM + cita</text>
+    </g>
+    <g stroke="#89b4fa" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <path d="M160 74h38"/><path d="M355 74h38"/><path d="M555 74h38"/><path d="M725 74h38"/>
+      <path d="M160 180h38"/><path d="M355 180h38"/><path d="M555 180h38"/><path d="M725 180h38"/>
+      <path d="M832 103v38" stroke="#94e2d5"/>
+    </g>
+    <text x="460" y="233" fill="#a6adc8" font-size="12">Ingesta arriba · consulta y generación fundamentada abajo</text>
+  </g>
+</svg>
