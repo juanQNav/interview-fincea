@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Practica entrevistas técnicas de desarrollo web, fintech e inteligencia artificial con flashcards."
+    >
+    <meta name="theme-color" content="#1e1e2e">
+    <title>Fincea · Práctica técnica</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Inicio de práctica técnica">
+        <span class="brand__mark" aria-hidden="true">F</span>
+        <span>Práctica técnica</span>
+      </a>
+      <span class="header-note">Desarrollo web · Fintech · IA</span>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Tu espacio de preparación</p>
+        <h1 id="page-title">Aprende una pregunta a la vez.</h1>
+        <p class="intro__copy">
+          Recorre los temas, revela una respuesta modelo y registra qué tan seguro
+          te sientes. Tu progreso queda guardado en este dispositivo.
+        </p>
+      </section>
+
+      <section class="progress-overview" aria-label="Resumen de progreso">
+        <article class="progress-panel" id="global-progress">
+          <strong>Progreso general</strong>
+          <p>Tu avance aparecerá aquí.</p>
+        </article>
+        <article class="progress-panel" id="module-progress">
+          <strong>Progreso del módulo</strong>
+          <p>Selecciona un módulo para ver su avance.</p>
+        </article>
+      </section>
+
+      <section class="modules-section" aria-labelledby="modules-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Elige tu ruta</p>
+            <h2 id="modules-title">Módulos de estudio</h2>
+          </div>
+          <span class="question-total">8 módulos · 200 preguntas</span>
+        </div>
+        <div class="module-grid" id="module-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="practice-section" aria-labelledby="practice-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Práctica activa</p>
+            <h2 id="practice-title">Flashcards</h2>
+          </div>
+          <p class="save-status" id="save-status" role="status" aria-live="polite">
+            El progreso se guarda localmente
+          </p>
+        </div>
+
+        <div class="practice-toolbar">
+          <label class="module-select">
+            <span>Estudiar</span>
+            <select id="module-select" aria-label="Seleccionar módulo">
+              <option value="all">Todos los módulos</option>
+            </select>
+          </label>
+          <label class="shuffle-control" for="shuffle-toggle">
+            <input id="shuffle-toggle" type="checkbox">
+            <span class="switch" aria-hidden="true"></span>
+            <span>Orden aleatorio</span>
+          </label>
+        </div>
+
+        <article class="flashcard" id="flashcard" data-rating="unrated">
+          <div class="flashcard__meta">
+            <span class="module-label" id="question-module">Selecciona un módulo</span>
+            <span class="question-number" id="question-number">P—</span>
+          </div>
+          <p class="flashcard__prompt" id="question-text" aria-live="polite">
+            Elige un módulo para comenzar tu práctica.
+          </p>
+          <div class="answer" id="answer" hidden></div>
+          <button class="button button--primary reveal-button" id="reveal-button" type="button">
+            Mostrar respuesta
+          </button>
+          <div class="rating-area">
+            <p class="rating-label">¿Qué tan bien la sabes?</p>
+            <div class="rating-buttons" role="group" aria-label="Marcar nivel de conocimiento">
+              <button class="rating-button rating-button--unknown" data-rating="unknown" type="button" aria-pressed="false">No sé</button>
+              <button class="rating-button rating-button--unclear" data-rating="unclear" type="button" aria-pressed="false">No tengo muy claro</button>
+              <button class="rating-button rating-button--know" data-rating="know" type="button" aria-pressed="false">Sí sé</button>
+            </div>
+          </div>
+        </article>
+
+        <nav class="question-navigation" aria-label="Navegar preguntas">
+          <button class="button button--secondary" id="previous-button" type="button" disabled>← Anterior</button>
+          <span id="question-position" aria-live="polite">— de —</span>
+          <button class="button button--secondary" id="next-button" type="button" disabled>Siguiente →</button>
+        </nav>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Hecho para practicar con claridad, criterio y honestidad.</p>
+    </footer>
+  </body>
+</html>
