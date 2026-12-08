@@ -21,7 +21,7 @@ Test runner: `npm test` (`node --test`); browser-based visual/interaction review
 - T5 — S4 — Static shell and base styling — inline — complete; commit `9e5ea76`; PR #5.
 - T6 — S5 — Module selection, navigation, answer reveal — inline — complete; commit `af3966b`; PR #6.
 - T7 — S5 — Confidence ratings, progress summaries, localStorage — inline — complete; commit `799936d`; PR #7.
-- T8 — S4–S7 — Shuffle, responsive finishing, documentation and final verification — inline — in progress; browser review pending. Risk: none; no listed high-risk item applies.
+- T8 — S4–S7 — Shuffle, responsive finishing, documentation and final verification — inline — partial; commit `d656028`; automated checks pass, browser review pending. Risk: none; no listed high-risk item applies.
 
 ## Log
 
@@ -38,5 +38,6 @@ No hace falta dejar registro en la plataforma sobre quien soy yo o del entrevist
 - L3 — User authorized implementation: “okey arranca”.
 - L4 — Upstream `main` and the initial local `main` were unrelated roots; the delivery chain was rebuilt from fetched `origin/main` (`0926400`) so PRs share the actual destination history.
 - L5 — User authorized push/PR work and the configured SSH session, and selected stacked PRs to `main`. No merge was requested or performed.
-- L6 — PR slices: #1 `f8c905f` (211 lines); #2 `7ee0a27` (89); #3 `44f7080` (124); #4 `e8ae8a5` (99); #5 `9e5ea76` (346); #6 `af3966b` (379); #7 `799936d` (299). PRs #5–#7 are drafts pending the final slice.
-- L7 — Tests and syntax checks pass through PR7. GitHub reports no workflows; branch-protection/ruleset API requests returned HTTP 403, so required checks are unknown. Engram still cannot resolve an authoritative session; no identity/interviewer details were saved there.
+- L6 — PR slices: #1 `f8c905f` (211 lines); #2 `7ee0a27` (89); #3 `44f7080` (124); #4 `e8ae8a5` (99); #5 `9e5ea76` (346); #6 `af3966b` (379); #7 `799936d` (299); #8 `d656028` (251). PRs #5–#8 are drafts pending final browser review.
+- L7 — `npm test`: 9 pass; all JS syntax checks, `git diff --check`, local HTTP asset checks and XML parsing of seven SVGs pass. No browser executable is available, so visual and DOM interaction verification remains pending. GitHub reports no workflows; branch-protection/ruleset API requests returned HTTP 403, so required checks are unknown. Engram still cannot resolve an authoritative session; no identity/interviewer details were saved there.
+- L8 — Native assessment for the completed code slice: medium, `under_budget`, `review_due: false`; no review lifecycle was started.
