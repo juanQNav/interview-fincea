@@ -1,0 +1,5 @@
+# ignore agent
+.atl/*
+.odd/*
+.sdd/*
+.tdd/*
