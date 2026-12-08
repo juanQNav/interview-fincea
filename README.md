@@ -25,5 +25,7 @@ calificaciones, progreso y shuffle.
 
 ## GitHub Pages
 
-El sitio usa rutas relativas y archivos estáticos. Puede publicarse desde la
-raíz del repositorio mediante la configuración de GitHub Pages.
+URL de GitHub Pages: [Preparación técnica: Fincea](https://juanqnav.github.io/interview-fincea/).
+
+El sitio usa rutas relativas y archivos estáticos, y se publica desde la raíz de
+la rama `main` mediante GitHub Pages.
