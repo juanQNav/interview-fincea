@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 220" role="img" aria-labelledby="title desc">
+  <title id="title">Operación idempotente con reintento</title>
+  <desc id="desc">Dos solicitudes con la misma clave encuentran un resultado guardado y producen un solo efecto financiero.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#89b4fa"/>
+    </marker>
+  </defs>
+  <rect width="860" height="220" rx="18" fill="#181825"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <rect x="35" y="66" width="150" height="76" rx="12" fill="#313244" stroke="#89b4fa"/>
+    <rect x="290" y="66" width="190" height="76" rx="12" fill="#313244" stroke="#b4befe"/>
+    <rect x="580" y="40" width="220" height="58" rx="12" fill="#313244" stroke="#a6e3a1"/>
+    <rect x="580" y="122" width="220" height="58" rx="12" fill="#313244" stroke="#f9e2af"/>
+    <g fill="#cdd6f4" font-size="14">
+      <text x="110" y="98">Cliente reintenta</text><text x="110" y="120">misma clave</text>
+      <text x="385" y="96">API + registro</text><text x="385" y="118">de idempotencia</text>
+      <text x="690" y="75">Clave nueva: ejecutar 1 vez</text>
+      <text x="690" y="157">Clave vista: devolver resultado</text>
+    </g>
+    <g stroke="#89b4fa" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <path d="M185 90h97"/><path d="M185 123h97"/><path d="M480 88 572 69"/>
+      <path d="M480 121 572 151"/>
+    </g>
+    <text x="430" y="202" fill="#94e2d5" font-size="13">Un mismo identificador evita duplicar el efecto</text>
+  </g>
+</svg>
