@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 190" role="img" aria-labelledby="title desc">
+  <title id="title">Ciclo de una petición HTTP</title>
+  <desc id="desc">Cliente, proxy, servidor, middleware, vista, base de datos y respuesta.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8Z" fill="#89b4fa"/>
+    </marker>
+  </defs>
+  <rect width="900" height="190" rx="18" fill="#181825"/>
+  <g font-family="system-ui, sans-serif" font-size="15" text-anchor="middle">
+    <g fill="#313244" stroke="#89b4fa">
+      <rect x="22" y="58" width="100" height="58" rx="12"/><rect x="152" y="58" width="100" height="58" rx="12"/>
+      <rect x="282" y="58" width="112" height="58" rx="12"/><rect x="424" y="58" width="118" height="58" rx="12"/>
+      <rect x="572" y="58" width="100" height="58" rx="12"/><rect x="702" y="58" width="112" height="58" rx="12"/>
+    </g>
+    <g fill="#cdd6f4">
+      <text x="72" y="92">Cliente</text><text x="202" y="92">Nginx</text>
+      <text x="338" y="92">Servidor</text><text x="483" y="92">Middleware</text>
+      <text x="622" y="92">Vista</text><text x="758" y="84">Base de</text><text x="758" y="103">datos</text>
+    </g>
+    <g stroke="#89b4fa" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M122 87h27"/><path d="M252 87h27"/><path d="M394 87h27"/>
+      <path d="M542 87h27"/><path d="M672 87h27"/>
+    </g>
+    <path d="M758 132v23H72v-23" fill="none" stroke="#94e2d5" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="415" y="174" fill="#94e2d5">Respuesta HTTP recorre el camino de regreso</text>
+  </g>
+</svg>
