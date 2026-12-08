@@ -3,17 +3,17 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { modules } from "../js/data/modules.js";
 
-test("the first content slice contains its two complete modules", () => {
-  assert.equal(modules.length, 2);
+test("the content bank contains four complete modules", () => {
+  assert.equal(modules.length, 4);
   const questions = modules.flatMap((module) => module.questions);
-  assert.equal(questions.length, 50);
+  assert.equal(questions.length, 100);
   assert.deepEqual(
     questions.map(({ id }) => id),
-    Array.from({ length: 50 }, (_, index) => index + 1),
+    Array.from({ length: 100 }, (_, index) => index + 1),
   );
   assert.deepEqual(
     modules.map(({ firstQuestion, lastQuestion }) => [firstQuestion, lastQuestion]),
-    [[1, 25], [26, 50]],
+    [[1, 25], [26, 50], [51, 75], [76, 100]],
   );
   assert.ok(
     modules.every(({ id, questions: cards }) =>
@@ -36,7 +36,7 @@ test("referenced diagrams are readable passive SVG assets", async () => {
         .map((question) => question.diagram[0]),
     ),
   );
-  assert.equal(diagrams.size, 3);
+  assert.equal(diagrams.size, 4);
 
   for (const filename of diagrams) {
     const source = await readFile(
