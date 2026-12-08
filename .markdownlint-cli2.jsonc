@@ -1,0 +1,8 @@
+{
+  "config": ".markdownlint.json",
+  "globs": [
+    "**/*.md",
+    "!**/.venv/**",
+    "!node_modules/**/*.md"
+  ]
+}
